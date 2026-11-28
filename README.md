@@ -172,6 +172,30 @@ Run it:
 python3 benchmark3.py
 ```
 
+## Phase 4: final report and presentation
+
+Phase 4 adds no new structures; it closes the project. The
+final report is `report.md` in this repository (the
+submission is the formatted version in `assignments/`), and
+it consolidates the three phases, the literature context, and
+the measured results.
+
+`summary.py` re-runs the four headline cases from the three
+phases on the current code and writes one consolidated CSV
+(`results4/phase_summary.csv`) and one figure
+(`plots4/final_summary.png`): the capacity sweep (LRU vs
+history), the level chain, the patch storm (page vs interval
+watcher), and the Phase 2 hub cliff. Every number in the
+final report comes from a CSV in this repository.
+
+```bash
+python3 summary.py
+```
+
+The presentation lives in `presentation/`: `slides.pdf`
+(the submitted deck) and `script.md` (the 15-minute spoken
+script, one section per slide).
+
 ## Tests
 
 ```bash
