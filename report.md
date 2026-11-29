@@ -497,31 +497,44 @@ invalidated, and when.
 
 ## Impact and Future Directions
 
-The pattern this project implements - a translation cache
-split into a lookup table, a recency policy, and an
-invalidation path, with each part pluggable and measured
-separately - is the pattern the systems in the literature
-run on: QEMU's block cache (Bellard, 2005), Dynamo's
-software code cache (Bala, Duesterwald, & Banerjia, 2000),
-and Pin's fragment cache (Luk et al., 2005). The concrete
-next steps, in order of effort, are an ARC-style adaptive
-split that tunes the quarantine size online (Megiddo &
-Modha, 2003); ghost entries, the part of 2Q this project
-dropped, so an evicted block remembers its recent history;
-cuckoo hashing for the program-counter table if the
-worst-case probe count matters (Pagh & Rodler, 2002); a C
-implementation of the same structures; and a wider code
-region or a real ROM, where the O(n) costs of the history
-cache and the interval scan start to show. The
-static-translation work points at the longer direction: a
-hybrid that translates the stable code statically and
-caches the rest dynamically (Liu et al., 2026), which is
-exactly the division this project's measurements say is
-worth having.
+The pattern this project implements is a translation
+cache. It has a lookup table, a recency policy, and
+an invalidation path. Each part is pluggable and each
+part is measured on its own. The systems in the
+literature run on the same pattern. QEMU runs on a
+block cache (Bellard, 2005). Dynamo runs on a
+software code cache (Bala, Duesterwald, & Banerjia,
+2000). Pin runs on a fragment cache (Luk et al.,
+2005).
+
+The concrete next steps come in order of effort. An
+ARC-style adaptive split would tune the quarantine
+size online (Megiddo & Modha, 2003). Ghost entries
+would bring back the part of 2Q this project dropped,
+so an evicted block remembers its recent history.
+Cuckoo hashing would take the worst case off the
+program-counter table if the probe count there
+matters (Pagh & Rodler, 2002). A C implementation of
+the same structures would show where Python's
+overhead sits. A wider code region or a real ROM
+would be the bigger step. That is where the O(n)
+costs of the history cache and the interval scan
+start to show.
+
+The static-translation work points at the longer
+direction. A hybrid would translate the stable code
+statically and cache the rest dynamically (Liu et
+al., 2026). That is exactly the division this
+project's measurements say is worth having.
 
 ## Repository
 
 GitHub repository: https://github.com/arosado-utc/MSCS532_Project4
+
+The repository holds the full implementation, the benchmark
+harnesses from all four phases, the measured CSV results and
+the plots, the 40-test suite, and the presentation materials
+in `presentation/`.
 
 ## References
 
